@@ -1,0 +1,23 @@
+{
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "conditions": [
+    "lower",
+    "upper",
+    "all"
+  ],
+  "adaptation_steps": 1024,
+  "tokens_per_run": 2097152,
+  "learning_rate": 2e-05,
+  "practical_effect": 0.03,
+  "ru_margin": 0.03,
+  "permutations": 10000,
+  "bootstrap_replicates": 10000,
+  "inference_seed": 20261202,
+  "data_manifest_sha256": "c86bac32dc39113e3279020726d339bb19cbfbd958a00810ad8d6380ddba4ce6",
+  "source_adapter_sha256": "188af063ec937c6c73aa16be71461892e4bc272a17d5a6c62dec61c698cb66e1",
+  "pilot_selection_sha256": "ea239e8bf3508330869898532f3ec385dd3a9a202819c910911801b94bdfa8ef"
+}

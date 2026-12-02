@@ -1,0 +1,68 @@
+{
+  "evaluation_lock_sha256": "8daca942b862880bd362af2579e3831dcd1f4130d28e1aed363e7a5560f00d32",
+  "runs": [
+    {
+      "path": "main/lower-42",
+      "arm": "lower",
+      "seed": 42,
+      "adapter_sha256": "1ea45d351112d1e76506ce228a903d6b6ecd106df2f4391a3392090f273cdae6",
+      "summary_sha256": "e57f3866faed85864543e311a950983cd5e56e95b82d387384fa114d25375931"
+    },
+    {
+      "path": "main/upper-42",
+      "arm": "upper",
+      "seed": 42,
+      "adapter_sha256": "61f390af8e546a1bbe72f794da1cbebcf08600220244c3e23cba3981ab687b61",
+      "summary_sha256": "16602fc5ae4b44ad3349ce39131e21ceae1d09578c8141353a34afb2a720b119"
+    },
+    {
+      "path": "main/all-42",
+      "arm": "all",
+      "seed": 42,
+      "adapter_sha256": "2bad801e5e893b247d41f2cc5feb59001e09889e8a420631568cbb120a4c72e2",
+      "summary_sha256": "811be6b141b46de211cc9ad491c2f4fcf741e1ee57bd04367c04a1c41bc987fb"
+    },
+    {
+      "path": "main/lower-43",
+      "arm": "lower",
+      "seed": 43,
+      "adapter_sha256": "c2e314daff2888c4c4bb6bd3eeb13818321581d169860bc14224eadd5424d67c",
+      "summary_sha256": "927b499822482534cf05d2f1b4ad0af04a14df6c132af8419c8dc7add72a2493"
+    },
+    {
+      "path": "main/upper-43",
+      "arm": "upper",
+      "seed": 43,
+      "adapter_sha256": "61cb8bae583c6ef23d0b567e9d9912c730784181f1fb618928507e7a6c6474b4",
+      "summary_sha256": "7608e7cbd6a493800ced92bbc97b17d25bbf7d22e721901b6c26f486fb624574"
+    },
+    {
+      "path": "main/all-43",
+      "arm": "all",
+      "seed": 43,
+      "adapter_sha256": "94caa1c1d2fb337f6b085ee9d83acf709c739134f3b8e10c6edb122b89fa9945",
+      "summary_sha256": "a4cca979182b2d52b79ec3583b801d5fe03bfa77218b1d7cdd4cbd1c311e2d20"
+    },
+    {
+      "path": "main/lower-44",
+      "arm": "lower",
+      "seed": 44,
+      "adapter_sha256": "0ff3d65459def5184d8ca3bbf568bb0460010dde2353bc3fb10c9c95a3ee8707",
+      "summary_sha256": "b9b2b23e019a3a29a192646ef762bf8447679e4d5a3a3e60a77a86b2b8242a94"
+    },
+    {
+      "path": "main/upper-44",
+      "arm": "upper",
+      "seed": 44,
+      "adapter_sha256": "2d47fd7d74d25d0bbb862835221d205c3d2815396fecd0e9aec40bda89ec8aa3",
+      "summary_sha256": "ecefd6d4955de9747d2d718555a595bf1bdc20d33ffcd97775e1b5264b0f8d5a"
+    },
+    {
+      "path": "main/all-44",
+      "arm": "all",
+      "seed": 44,
+      "adapter_sha256": "74bfad7f95a3a4d18dec43c29a046a04b36dc105c59b9396832b5bd168936a4d",
+      "summary_sha256": "92aaf2aea89c69acbcc14182df8607463deda246c6832af8106f73e4c913a6cb"
+    }
+  ]
+}

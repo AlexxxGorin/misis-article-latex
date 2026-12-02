@@ -1,0 +1,465 @@
+{
+  "configuration": {
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "conditions": [
+      "lower",
+      "upper",
+      "all"
+    ],
+    "adaptation_steps": 1024,
+    "tokens_per_run": 2097152,
+    "learning_rate": 2e-05,
+    "practical_effect": 0.03,
+    "ru_margin": 0.03,
+    "permutations": 10000,
+    "bootstrap_replicates": 10000,
+    "inference_seed": 20261202,
+    "data_manifest_sha256": "c86bac32dc39113e3279020726d339bb19cbfbd958a00810ad8d6380ddba4ce6",
+    "source_adapter_sha256": "188af063ec937c6c73aa16be71461892e4bc272a17d5a6c62dec61c698cb66e1",
+    "pilot_selection_sha256": "ea239e8bf3508330869898532f3ec385dd3a9a202819c910911801b94bdfa8ef"
+  },
+  "conditions": {
+    "source": {
+      "rus_Cyrl_macro_f1": 0.8651343026104492,
+      "rus_Cyrl_accuracy": 0.8823529411764706,
+      "tat_Cyrl_macro_f1": 0.5929825392725737,
+      "tat_Cyrl_accuracy": 0.5931372549019608,
+      "n_seeds": 0,
+      "wiki_test_nll": 5.022507285699248,
+      "trainable_parameters": 0,
+      "tokens": 0,
+      "mean_training_sec": 0.0,
+      "peak_memory_bytes": 0,
+      "per_seed": [
+        {
+          "seed": null,
+          "metrics": {
+            "rus_Cyrl": {
+              "macro_f1": 0.8651343026104492,
+              "accuracy": 0.8823529411764706,
+              "class_f1": {
+                "entertainment": 0.7058823529411765,
+                "geography": 0.9090909090909091,
+                "health": 0.8571428571428571,
+                "politics": 0.9354838709677419,
+                "science/technology": 0.9306930693069307,
+                "sports": 0.8235294117647058,
+                "travel": 0.8941176470588236
+              }
+            },
+            "tat_Cyrl": {
+              "macro_f1": 0.5929825392725737,
+              "accuracy": 0.5931372549019608,
+              "class_f1": {
+                "entertainment": 0.5106382978723404,
+                "geography": 0.625,
+                "health": 0.5161290322580645,
+                "politics": 0.72,
+                "science/technology": 0.735632183908046,
+                "sports": 0.43478260869565216,
+                "travel": 0.6086956521739131
+              }
+            }
+          },
+          "wiki_test_nll": 5.022507285699248
+        }
+      ],
+      "rus_Cyrl_delta_f1": 0.0,
+      "rus_Cyrl_delta_f1_interval95": [
+        0.0,
+        0.0
+      ],
+      "tat_Cyrl_delta_f1": 0.0,
+      "tat_Cyrl_delta_f1_interval95": [
+        0.0,
+        0.0
+      ],
+      "russian_retention_confirmed": true
+    },
+    "lower": {
+      "rus_Cyrl_macro_f1": 0.7806279319010647,
+      "rus_Cyrl_accuracy": 0.795751633986928,
+      "tat_Cyrl_macro_f1": 0.2351137997431818,
+      "tat_Cyrl_accuracy": 0.3349673202614379,
+      "n_seeds": 3,
+      "wiki_test_nll": 3.021563562254111,
+      "trainable_parameters": 286720,
+      "tokens": 2097152,
+      "mean_training_sec": 1024.1448559723794,
+      "peak_memory_bytes": 3459915914,
+      "per_seed": [
+        {
+          "seed": 42,
+          "metrics": {
+            "rus_Cyrl": {
+              "macro_f1": 0.7818001735181352,
+              "accuracy": 0.7990196078431373,
+              "class_f1": {
+                "entertainment": 0.5161290322580645,
+                "geography": 0.8823529411764706,
+                "health": 0.75,
+                "politics": 0.8666666666666667,
+                "science/technology": 0.8130081300813008,
+                "sports": 0.8444444444444444,
+                "travel": 0.8
+              }
+            },
+            "tat_Cyrl": {
+              "macro_f1": 0.23078910707718636,
+              "accuracy": 0.3333333333333333,
+              "class_f1": {
+                "entertainment": 0.18181818181818182,
+                "geography": 0.1111111111111111,
+                "health": 0.16666666666666666,
+                "politics": 0.3783783783783784,
+                "science/technology": 0.423728813559322,
+                "sports": 0.21428571428571427,
+                "travel": 0.13953488372093023
+              }
+            }
+          },
+          "wiki_test_nll": 3.0166920330375433
+        },
+        {
+          "seed": 43,
+          "metrics": {
+            "rus_Cyrl": {
+              "macro_f1": 0.7807493726794235,
+              "accuracy": 0.7941176470588235,
+              "class_f1": {
+                "entertainment": 0.5161290322580645,
+                "geography": 0.8823529411764706,
+                "health": 0.75,
+                "politics": 0.8666666666666667,
+                "science/technology": 0.7967479674796748,
+                "sports": 0.8695652173913043,
+                "travel": 0.7837837837837838
+              }
+            },
+            "tat_Cyrl": {
+              "macro_f1": 0.23360504308830635,
+              "accuracy": 0.3333333333333333,
+              "class_f1": {
+                "entertainment": 0.17391304347826086,
+                "geography": 0.10526315789473684,
+                "health": 0.3076923076923077,
+                "politics": 0.3333333333333333,
+                "science/technology": 0.42735042735042733,
+                "sports": 0.14814814814814814,
+                "travel": 0.13953488372093023
+              }
+            }
+          },
+          "wiki_test_nll": 3.02262738160789
+        },
+        {
+          "seed": 44,
+          "metrics": {
+            "rus_Cyrl": {
+              "macro_f1": 0.7793342495056353,
+              "accuracy": 0.7941176470588235,
+              "class_f1": {
+                "entertainment": 0.5161290322580645,
+                "geography": 0.8823529411764706,
+                "health": 0.7368421052631579,
+                "politics": 0.8666666666666667,
+                "science/technology": 0.8,
+                "sports": 0.8695652173913043,
+                "travel": 0.7837837837837838
+              }
+            },
+            "tat_Cyrl": {
+              "macro_f1": 0.24094724906405268,
+              "accuracy": 0.3382352941176471,
+              "class_f1": {
+                "entertainment": 0.18181818181818182,
+                "geography": 0.10526315789473684,
+                "health": 0.24,
+                "politics": 0.3783783783783784,
+                "science/technology": 0.42735042735042733,
+                "sports": 0.21428571428571427,
+                "travel": 0.13953488372093023
+              }
+            }
+          },
+          "wiki_test_nll": 3.0253712721168995
+        }
+      ],
+      "rus_Cyrl_delta_f1": -0.08450637070938449,
+      "rus_Cyrl_delta_f1_interval95": [
+        -0.13631816692650317,
+        -0.03867613626644016
+      ],
+      "tat_Cyrl_delta_f1": -0.3578687395293919,
+      "tat_Cyrl_delta_f1_interval95": [
+        -0.43701022639870646,
+        -0.2827020570635796
+      ],
+      "russian_retention_confirmed": false
+    },
+    "upper": {
+      "rus_Cyrl_macro_f1": 0.8757982127432736,
+      "rus_Cyrl_accuracy": 0.8905228758169934,
+      "tat_Cyrl_macro_f1": 0.5797851387644792,
+      "tat_Cyrl_accuracy": 0.5980392156862745,
+      "n_seeds": 3,
+      "wiki_test_nll": 2.9884526655077934,
+      "trainable_parameters": 286720,
+      "tokens": 2097152,
+      "mean_training_sec": 738.7455719446298,
+      "peak_memory_bytes": 2911997062,
+      "per_seed": [
+        {
+          "seed": 42,
+          "metrics": {
+            "rus_Cyrl": {
+              "macro_f1": 0.8781065855873607,
+              "accuracy": 0.8921568627450981,
+              "class_f1": {
+                "entertainment": 0.75,
+                "geography": 0.9090909090909091,
+                "health": 0.8837209302325582,
+                "politics": 0.9206349206349206,
+                "science/technology": 0.9320388349514563,
+                "sports": 0.8571428571428571,
+                "travel": 0.8941176470588236
+              }
+            },
+            "tat_Cyrl": {
+              "macro_f1": 0.5860310203522628,
+              "accuracy": 0.6029411764705882,
+              "class_f1": {
+                "entertainment": 0.425531914893617,
+                "geography": 0.5882352941176471,
+                "health": 0.5454545454545454,
+                "politics": 0.6808510638297872,
+                "science/technology": 0.7659574468085106,
+                "sports": 0.5352112676056338,
+                "travel": 0.5609756097560976
+              }
+            }
+          },
+          "wiki_test_nll": 2.9819780457764864
+        },
+        {
+          "seed": 43,
+          "metrics": {
+            "rus_Cyrl": {
+              "macro_f1": 0.8711814670550992,
+              "accuracy": 0.8872549019607843,
+              "class_f1": {
+                "entertainment": 0.75,
+                "geography": 0.875,
+                "health": 0.8837209302325582,
+                "politics": 0.90625,
+                "science/technology": 0.9320388349514563,
+                "sports": 0.8571428571428571,
+                "travel": 0.8941176470588236
+              }
+            },
+            "tat_Cyrl": {
+              "macro_f1": 0.5762297177305183,
+              "accuracy": 0.5931372549019608,
+              "class_f1": {
+                "entertainment": 0.4444444444444444,
+                "geography": 0.5454545454545454,
+                "health": 0.5454545454545454,
+                "politics": 0.6808510638297872,
+                "science/technology": 0.7741935483870968,
+                "sports": 0.5,
+                "travel": 0.5432098765432098
+              }
+            }
+          },
+          "wiki_test_nll": 2.989592047408223
+        },
+        {
+          "seed": 44,
+          "metrics": {
+            "rus_Cyrl": {
+              "macro_f1": 0.8781065855873607,
+              "accuracy": 0.8921568627450981,
+              "class_f1": {
+                "entertainment": 0.75,
+                "geography": 0.9090909090909091,
+                "health": 0.8837209302325582,
+                "politics": 0.9206349206349206,
+                "science/technology": 0.9320388349514563,
+                "sports": 0.8571428571428571,
+                "travel": 0.8941176470588236
+              }
+            },
+            "tat_Cyrl": {
+              "macro_f1": 0.5770946782106565,
+              "accuracy": 0.5980392156862745,
+              "class_f1": {
+                "entertainment": 0.4090909090909091,
+                "geography": 0.5454545454545454,
+                "health": 0.5294117647058824,
+                "politics": 0.7083333333333334,
+                "science/technology": 0.7659574468085106,
+                "sports": 0.5135135135135135,
+                "travel": 0.5679012345679012
+              }
+            }
+          },
+          "wiki_test_nll": 2.9937879033386707
+        }
+      ],
+      "rus_Cyrl_delta_f1": 0.010663910132824417,
+      "rus_Cyrl_delta_f1_interval95": [
+        -0.003360911132767796,
+        0.029086220869794486
+      ],
+      "tat_Cyrl_delta_f1": -0.013197400508094481,
+      "tat_Cyrl_delta_f1_interval95": [
+        -0.055906100384891036,
+        0.029808891331776975
+      ],
+      "russian_retention_confirmed": true
+    },
+    "all": {
+      "rus_Cyrl_macro_f1": 0.841767053583546,
+      "rus_Cyrl_accuracy": 0.8643790849673203,
+      "tat_Cyrl_macro_f1": 0.5609265149480495,
+      "tat_Cyrl_accuracy": 0.5816993464052288,
+      "n_seeds": 3,
+      "wiki_test_nll": 2.748749695097407,
+      "trainable_parameters": 286720,
+      "tokens": 2097152,
+      "mean_training_sec": 1069.5354720136772,
+      "peak_memory_bytes": 3460119746,
+      "per_seed": [
+        {
+          "seed": 42,
+          "metrics": {
+            "rus_Cyrl": {
+              "macro_f1": 0.8399979636351207,
+              "accuracy": 0.8627450980392157,
+              "class_f1": {
+                "entertainment": 0.625,
+                "geography": 0.8333333333333334,
+                "health": 0.8780487804878049,
+                "politics": 0.8852459016393442,
+                "science/technology": 0.9158878504672897,
+                "sports": 0.875,
+                "travel": 0.8674698795180723
+              }
+            },
+            "tat_Cyrl": {
+              "macro_f1": 0.5560969401738832,
+              "accuracy": 0.5784313725490197,
+              "class_f1": {
+                "entertainment": 0.35714285714285715,
+                "geography": 0.5116279069767442,
+                "health": 0.5333333333333333,
+                "politics": 0.723404255319149,
+                "science/technology": 0.6086956521739131,
+                "sports": 0.65,
+                "travel": 0.5084745762711864
+              }
+            }
+          },
+          "wiki_test_nll": 2.747949069365859
+        },
+        {
+          "seed": 43,
+          "metrics": {
+            "rus_Cyrl": {
+              "macro_f1": 0.8456425523661028,
+              "accuracy": 0.8676470588235294,
+              "class_f1": {
+                "entertainment": 0.6451612903225806,
+                "geography": 0.8421052631578947,
+                "health": 0.8780487804878049,
+                "politics": 0.8852459016393442,
+                "science/technology": 0.9158878504672897,
+                "sports": 0.875,
+                "travel": 0.8780487804878049
+              }
+            },
+            "tat_Cyrl": {
+              "macro_f1": 0.5696885310266914,
+              "accuracy": 0.5931372549019608,
+              "class_f1": {
+                "entertainment": 0.37037037037037035,
+                "geography": 0.4888888888888889,
+                "health": 0.5333333333333333,
+                "politics": 0.723404255319149,
+                "science/technology": 0.6242038216560509,
+                "sports": 0.7142857142857143,
+                "travel": 0.5333333333333333
+              }
+            }
+          },
+          "wiki_test_nll": 2.7474587876349688
+        },
+        {
+          "seed": 44,
+          "metrics": {
+            "rus_Cyrl": {
+              "macro_f1": 0.8396606447494147,
+              "accuracy": 0.8627450980392157,
+              "class_f1": {
+                "entertainment": 0.6451612903225806,
+                "geography": 0.8108108108108109,
+                "health": 0.8780487804878049,
+                "politics": 0.8852459016393442,
+                "science/technology": 0.9158878504672897,
+                "sports": 0.875,
+                "travel": 0.8674698795180723
+              }
+            },
+            "tat_Cyrl": {
+              "macro_f1": 0.5569940736435738,
+              "accuracy": 0.5735294117647058,
+              "class_f1": {
+                "entertainment": 0.37037037037037035,
+                "geography": 0.5238095238095238,
+                "health": 0.5333333333333333,
+                "politics": 0.7083333333333334,
+                "science/technology": 0.588957055214724,
+                "sports": 0.6829268292682927,
+                "travel": 0.49122807017543857
+              }
+            }
+          },
+          "wiki_test_nll": 2.7508412282913923
+        }
+      ],
+      "rus_Cyrl_delta_f1": -0.023367249026903236,
+      "rus_Cyrl_delta_f1_interval95": [
+        -0.05693012196570635,
+        0.007070654630661
+      ],
+      "tat_Cyrl_delta_f1": -0.03205602432452426,
+      "tat_Cyrl_delta_f1_interval95": [
+        -0.09583654385060071,
+        0.023875421192497012
+      ],
+      "russian_retention_confirmed": false
+    }
+  },
+  "tatar_depth": {
+    "mean": 0.3446713288625081,
+    "per_seed": [
+      0.35524189472198486,
+      0.3426246643066406,
+      0.3361474275588989
+    ],
+    "interval95": [
+      0.26987026557326316,
+      0.4236071527004242
+    ],
+    "permutation_p": 9.999000099990002e-05,
+    "between_seed_sd": 0.009710370534316653,
+    "difference_confirmed": true,
+    "estimate_beyond_practical_threshold": true,
+    "practical_effect_confirmed": true
+  },
+  "test_examples": 204
+}

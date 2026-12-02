@@ -1,0 +1,49 @@
+{
+  "arm": "upper",
+  "layers": [
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27
+  ],
+  "rank": 8,
+  "scale": 2.0,
+  "dropout": 0.0,
+  "targets": [
+    "q_proj",
+    "v_proj"
+  ],
+  "seed": 43,
+  "steps": 1024,
+  "micro_batch": 2,
+  "grad_accum": 4,
+  "seq_len": 256,
+  "tokens": 2097152,
+  "learning_rate": 2e-05,
+  "trainable_parameters": 286720,
+  "source_sha256": "188af063ec937c6c73aa16be71461892e4bc272a17d5a6c62dec61c698cb66e1",
+  "batch_order_sha256": "2f7bb34bae0196a85273b4a9a933585ecdf1a455498a2d3d60d969e22233089c",
+  "prepared_manifest_sha256": "c86bac32dc39113e3279020726d339bb19cbfbd958a00810ad8d6380ddba4ce6",
+  "eval_sequences": 128,
+  "ru_dev": {
+    "macro_f1": 0.8625273077746841,
+    "accuracy": 0.8686868686868687,
+    "class_f1": {
+      "entertainment": 0.8,
+      "geography": 0.8,
+      "health": 0.9,
+      "politics": 0.9655172413793104,
+      "science/technology": 0.92,
+      "sports": 0.8695652173913043,
+      "travel": 0.782608695652174
+    }
+  },
+  "wiki_val_nll": 2.989384561777115,
+  "training_sec": 753.9265997079201,
+  "tokens_per_second": 2781.6394869374035,
+  "peak_memory_bytes": 2911997062,
+  "adapter_sha256": "61cb8bae583c6ef23d0b567e9d9912c730784181f1fb618928507e7a6c6474b4"
+}

@@ -12,18 +12,20 @@ SOURCE = ROOT / "article.md"
 TARGET = ROOT / "article.tex"
 
 REF_KEYS = [
+    "pfeiffer2020mad",
+    "csaki2023efficiently",
+    "adelani2023sib",
     "wendler2024llamas",
     "aghajanyan2020intrinsic",
     "hu2021lora",
     "hameed2024rosa",
-    "pfeiffer2020mad",
-    "csaki2023efficiently",
-    "adelani2023sib",
     "africa2025meta",
     "podolskiy2025gamayun",
     "izmaylov2023rubert",
     "beresnev2023chatbots",
     "gorinllamaqwen",
+    "qwen3base",
+    "wikimedia2023tt",
 ]
 
 
@@ -105,6 +107,7 @@ def render(source: str) -> str:
         r"\section{Введение}",
     ]
 
+    table_caption = None
     for paragraph in body.strip().split("\n\n"):
         paragraph = paragraph.strip()
         if paragraph.startswith("## "):
@@ -113,6 +116,25 @@ def render(source: str) -> str:
         elif paragraph.startswith("### "):
             heading = re.sub(r"^### \d+\.\d+\. ", "", paragraph)
             output.extend(["", r"\subsection{" + escape_tex(heading) + "}"])
+        elif caption := re.fullmatch(r"<!-- table: (.+) -->", paragraph):
+            table_caption = caption[1]
+        elif paragraph.startswith("|"):
+            rows = [[cell.strip() for cell in line.strip().strip("|").split("|")]
+                    for line in paragraph.splitlines()]
+            header, separator, *body_rows = rows
+            if table_caption is None or len(header) != len(separator) or any(
+                len(row) != len(header) for row in body_rows
+            ):
+                raise ValueError("Invalid article table")
+            output.extend(["", r"\begin{table*}[!t]", r"  \centering",
+                           r"  \caption{" + inline(table_caption) + "}",
+                           r"  \begin{tabular}{l" + "c" * (len(header)-1) + "}", r"    \toprule",
+                           "    " + " & ".join(map(inline, header)) + r" \\", r"    \midrule"])
+            output.extend("    " + " & ".join(map(inline, row)) + r" \\" for row in body_rows)
+            output.extend([r"    \bottomrule", r"  \end{tabular}", r"\end{table*}"])
+            table_caption = None
+        elif paragraph.startswith("$$\n") and paragraph.endswith("\n$$"):
+            output.extend(["", r"\begin{equation}", paragraph[3:-3], r"\end{equation}"])
         elif figure := re.fullmatch(r"!\[([^\]\n]+)\]\((figures/[\w-]+\.png)\)", paragraph):
             caption, path = figure.groups()
             output.extend([
