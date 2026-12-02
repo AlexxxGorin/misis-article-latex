@@ -23,6 +23,7 @@ REF_KEYS = [
     "podolskiy2025gamayun",
     "izmaylov2023rubert",
     "beresnev2023chatbots",
+    "gorinllamaqwen",
 ]
 
 
