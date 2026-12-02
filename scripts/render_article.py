@@ -113,6 +113,16 @@ def render(source: str) -> str:
         elif paragraph.startswith("### "):
             heading = re.sub(r"^### \d+\.\d+\. ", "", paragraph)
             output.extend(["", r"\subsection{" + escape_tex(heading) + "}"])
+        elif figure := re.fullmatch(r"!\[([^\]\n]+)\]\((figures/[\w-]+\.png)\)", paragraph):
+            caption, path = figure.groups()
+            output.extend([
+                "",
+                r"\begin{figure*}[!t]",
+                r"  \centering",
+                r"  \includegraphics[width=\textwidth]{" + path + "}",
+                r"  \caption{" + inline(caption) + "}",
+                r"\end{figure*}",
+            ])
         else:
             output.extend(["", inline(paragraph.replace("\n", " "))])
 

@@ -19,6 +19,7 @@ example:
 dist:
 	mkdir -p dist/misis-article
 	cp misisarticle.cls article.tex README.md LICENSE dist/misis-article/
+	cp -R figures dist/misis-article/
 	cd dist && zip -r misis-article.zip misis-article
 
 clean:
