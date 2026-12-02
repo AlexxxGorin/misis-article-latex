@@ -25,7 +25,9 @@ REF_KEYS = [
     "beresnev2023chatbots",
     "gorinllamaqwen",
     "qwen3base",
+    "qwen2025",
     "wikimedia2023tt",
+    "gorintatarlora",
 ]
 
 
@@ -85,6 +87,7 @@ def render(source: str) -> str:
     output = [
         "% Generated from article.md by scripts/render_article.py. Edit article.md.",
         r"\documentclass{misisarticle}",
+        r"\usepackage{needspace,placeins}",
         r"\IfFontExistsTF{Times New Roman}{}{",
         r"  \setmainfont{Liberation Serif}",
         r"  \let\cyrillicfont\relax",
@@ -116,6 +119,8 @@ def render(source: str) -> str:
         elif paragraph.startswith("### "):
             heading = re.sub(r"^### \d+\.\d+\. ", "", paragraph)
             output.extend(["", r"\subsection{" + escape_tex(heading) + "}"])
+        elif paragraph == "<!-- float-barrier -->":
+            output.extend(["", r"\FloatBarrier"])
         elif caption := re.fullmatch(r"<!-- table: (.+) -->", paragraph):
             table_caption = caption[1]
         elif paragraph.startswith("|"):
@@ -151,11 +156,14 @@ def render(source: str) -> str:
     refs = re.findall(r"^(\d+)\. (.+?) (https?://\S+)$", bibliography, re.MULTILINE)
     if len(refs) != len(REF_KEYS):
         raise ValueError(f"Expected {len(REF_KEYS)} references, found {len(refs)}")
-    output.extend(["", r"\begin{thebibliography}{99}"])
+    output.extend(["", r"\Needspace{7\baselineskip}", r"\begin{thebibliography}{99}", r"\raggedright"])
     for expected, (index, entry, url) in enumerate(refs, start=1):
         if int(index) != expected:
             raise ValueError(f"Reference numbering jumps at {index}")
-        output.append(r"\bibitem{" + REF_KEYS[expected - 1] + "} " + escape_tex(entry) + " " + r"\url{" + url + "}")
+        output.append(
+            r"\bibitem{" + REF_KEYS[expected - 1] + "} " + escape_tex(entry)
+            + r" \href{" + url + "}{[ссылка]}"
+        )
     output.extend([r"\end{thebibliography}", r"\end{document}", ""])
     return "\n".join(output)
 

@@ -1,4 +1,4 @@
-# Оценка адаптации языковой модели к татарскому языку
+# Влияние расположения LoRA на перенос классификации с русского на татарский
 
 [![Build article PDF](https://github.com/AlexxxGorin/misis-article-latex/actions/workflows/build.yml/badge.svg)](https://github.com/AlexxxGorin/misis-article-latex/actions/workflows/build.yml)
 
