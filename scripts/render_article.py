@@ -19,6 +19,7 @@ REF_KEYS = [
     "aghajanyan2020intrinsic",
     "hu2021lora",
     "hameed2024rosa",
+    "alabi2024hidden",
     "africa2025meta",
     "podolskiy2025gamayun",
     "izmaylov2023rubert",
@@ -87,7 +88,7 @@ def render(source: str) -> str:
     output = [
         "% Generated from article.md by scripts/render_article.py. Edit article.md.",
         r"\documentclass{misisarticle}",
-        r"\usepackage{needspace,placeins}",
+        r"\usepackage{needspace,placeins,balance}",
         r"\IfFontExistsTF{Times New Roman}{}{",
         r"  \setmainfont{Liberation Serif}",
         r"  \let\cyrillicfont\relax",
@@ -131,12 +132,13 @@ def render(source: str) -> str:
                 len(row) != len(header) for row in body_rows
             ):
                 raise ValueError("Invalid article table")
-            output.extend(["", r"\begin{table*}[!t]", r"  \centering",
+            env = "table" if len(header) == 4 else "table*"
+            output.extend(["", r"\begin{" + env + "}[!ht]", r"  \centering",
                            r"  \caption{" + inline(table_caption) + "}",
                            r"  \begin{tabular}{l" + "c" * (len(header)-1) + "}", r"    \toprule",
                            "    " + " & ".join(map(inline, header)) + r" \\", r"    \midrule"])
             output.extend("    " + " & ".join(map(inline, row)) + r" \\" for row in body_rows)
-            output.extend([r"    \bottomrule", r"  \end{tabular}", r"\end{table*}"])
+            output.extend([r"    \bottomrule", r"  \end{tabular}", r"\end{" + env + "}"])
             table_caption = None
         elif paragraph.startswith("$$\n") and paragraph.endswith("\n$$"):
             output.extend(["", r"\begin{equation}", paragraph[3:-3], r"\end{equation}"])
@@ -156,13 +158,13 @@ def render(source: str) -> str:
     refs = re.findall(r"^(\d+)\. (.+?) (https?://\S+)$", bibliography, re.MULTILINE)
     if len(refs) != len(REF_KEYS):
         raise ValueError(f"Expected {len(REF_KEYS)} references, found {len(refs)}")
-    output.extend(["", r"\Needspace{7\baselineskip}", r"\begin{thebibliography}{99}", r"\raggedright"])
+    output.extend(["", r"\Needspace{7\baselineskip}", r"\balance", r"\begin{thebibliography}{99}", r"\raggedright"])
     for expected, (index, entry, url) in enumerate(refs, start=1):
         if int(index) != expected:
             raise ValueError(f"Reference numbering jumps at {index}")
         output.append(
             r"\bibitem{" + REF_KEYS[expected - 1] + "} " + escape_tex(entry)
-            + r" \href{" + url + "}{[ссылка]}"
+            + r" \url{" + url + "}"
         )
     output.extend([r"\end{thebibliography}", r"\end{document}", ""])
     return "\n".join(output)
