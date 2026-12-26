@@ -105,6 +105,8 @@ def render(source: str) -> str:
         "% Generated from article.md by scripts/render_article.py. Edit article.md.",
         r"\documentclass{misisarticle}",
         r"\usepackage{needspace,placeins,flushend,cite}",
+        # Use a literal range dash even when the font has no TeX ligatures.
+        r"\renewcommand{\citedash}{\hbox{–}}",
         r"\IfFontExistsTF{Times New Roman}{}{",
         r"  \setmainfont{Liberation Serif}",
         r"  \let\cyrillicfont\relax",
