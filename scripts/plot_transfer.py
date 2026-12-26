@@ -24,7 +24,7 @@ for ax, lang, title, ticks in zip(
         lo, hi = (100 * x for x in row[key + "_interval95"])
         ax.errorbar(mean, y, xerr=[[mean-lo], [hi-mean]], fmt="o", color="#174e69", capsize=4)
     ax.set(ylim=(-0.5, 2.5), xticks=ticks, yticks=[0, 1, 2],
-           yticklabels=["Все блоки", "Верхние", "Нижние"], xlabel="Изменение macro-F1, п. п.")
+           yticklabels=["Все блоки", "Верхние", "Нижние"], xlabel="Изменение средней F-меры, п. п.")
     ax.set_title(title, fontsize=11)
     ax.xaxis.set_major_formatter(FuncFormatter(lambda x, _: f"{x:g}".replace("-", "−").replace(".", ",")))
     ax.grid(axis="x", alpha=.18)

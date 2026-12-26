@@ -75,6 +75,22 @@ def inline(value: str) -> str:
     return re.sub(r"\u00a7(\d+)\u00a7", lambda m: protected[int(m.group(1))], value)
 
 
+def reference(entry: str) -> str:
+    """Keep identifiers printable and make URLs, DOI and EDN clickable."""
+    if link := re.search(r"https?://\S+", entry):
+        return (escape_tex(entry[:link.start()]) + r"\url{" + link.group() + "}"
+                + escape_tex(entry[link.end():]))
+    if doi := re.search(r"DOI (10\.\S+)\.$", entry):
+        key = doi.group(1)
+        return (escape_tex(entry[:doi.start()]) + r"DOI \href{https://doi.org/"
+                + key + r"}{\nolinkurl{" + key + "}}.")
+    if edn := re.search(r"EDN ([A-Z]{6})\.$", entry):
+        key = edn.group(1)
+        return (escape_tex(entry[:edn.start()]) + r"EDN~\href{https://elibrary.ru/"
+                + key.lower() + "}{" + key + "}.")
+    return escape_tex(entry)
+
+
 def render(source: str) -> str:
     text, bibliography = source.split("## Литература\n", maxsplit=1)
     lines = text.splitlines()
@@ -88,7 +104,7 @@ def render(source: str) -> str:
     output = [
         "% Generated from article.md by scripts/render_article.py. Edit article.md.",
         r"\documentclass{misisarticle}",
-        r"\usepackage{needspace,placeins,balance}",
+        r"\usepackage{needspace,placeins,flushend,cite}",
         r"\IfFontExistsTF{Times New Roman}{}{",
         r"  \setmainfont{Liberation Serif}",
         r"  \let\cyrillicfont\relax",
@@ -100,13 +116,13 @@ def render(source: str) -> str:
         r"}",
         r"\grnti{28.23.37, 16.31.21}",
         r"\asjc{1702, 1706}",
-        r"\oecd{1.02}",
+        r"\oecd{1.2}",
         r"\title{" + escape_tex(title) + "}",
-        r"\misisauthor{" + escape_tex(author) + "}{" + escape_tex(affiliation) + "}{Москва, Россия}{" + escape_tex(email) + "}",
+        r"\misisauthor{" + escape_tex(author).replace(" ", "~") + "}{" + escape_tex(affiliation) + "}{Москва, Россия}{" + escape_tex(email) + "}",
         r"\abstract{" + inline(abstract) + "}",
         r"\keywords{" + inline(keywords.replace(";", ",")) + "}",
         r"\begin{document}",
-        r"\maketitle",
+        r"\maketitle", r"\raggedbottom",
         r"\noindent\emph{" + escape_tex(supervisor) + r"}\par",
         r"\section{Введение}",
     ]
@@ -132,7 +148,7 @@ def render(source: str) -> str:
                 len(row) != len(header) for row in body_rows
             ):
                 raise ValueError("Invalid article table")
-            env = "table" if len(header) == 4 else "table*"
+            env = "table" if header[0] == "Вариант" and len(header) == 4 else "table*"
             output.extend(["", r"\begin{" + env + "}[!ht]", r"  \centering",
                            r"  \caption{" + inline(table_caption) + "}",
                            r"  \begin{tabular}{l" + "c" * (len(header)-1) + "}", r"    \toprule",
@@ -155,17 +171,14 @@ def render(source: str) -> str:
         else:
             output.extend(["", inline(paragraph.replace("\n", " "))])
 
-    refs = re.findall(r"^(\d+)\. (.+?) (https?://\S+)$", bibliography, re.MULTILINE)
+    refs = re.findall(r"^(\d+)\. (.+)$", bibliography, re.MULTILINE)
     if len(refs) != len(REF_KEYS):
         raise ValueError(f"Expected {len(REF_KEYS)} references, found {len(refs)}")
-    output.extend(["", r"\Needspace{7\baselineskip}", r"\balance", r"\begin{thebibliography}{99}", r"\raggedright"])
-    for expected, (index, entry, url) in enumerate(refs, start=1):
+    output.extend(["", r"\Needspace{7\baselineskip}", r"\renewcommand{\refname}{ЛИТЕРАТУРА}", r"\begin{thebibliography}{99}", r"\raggedright", r"\interlinepenalty=10000"])
+    for expected, (index, entry) in enumerate(refs, start=1):
         if int(index) != expected:
             raise ValueError(f"Reference numbering jumps at {index}")
-        output.append(
-            r"\bibitem{" + REF_KEYS[expected - 1] + "} " + escape_tex(entry)
-            + r" \url{" + url + "}"
-        )
+        output.append(r"\bibitem{" + REF_KEYS[expected - 1] + "} " + reference(entry))
     output.extend([r"\end{thebibliography}", r"\end{document}", ""])
     return "\n".join(output)
 
