@@ -27,6 +27,7 @@ REF_KEYS = [
     "gorinllamaqwen",
     "qwen3base",
     "qwen2025",
+    "sib200dataset",
     "wikimedia2023tt",
     "gorintatarlora",
 ]
@@ -104,7 +105,8 @@ def render(source: str) -> str:
     output = [
         "% Generated from article.md by scripts/render_article.py. Edit article.md.",
         r"\documentclass{misisarticle}",
-        r"\usepackage{needspace,placeins,flushend,cite}",
+        r"\usepackage{needspace,placeins,cite}",
+        r"\usepackage[nospread]{flushend}",
         # Use a literal range dash even when the font has no TeX ligatures.
         r"\renewcommand{\citedash}{\hbox{–}}",
         r"\IfFontExistsTF{Times New Roman}{}{",
@@ -119,7 +121,7 @@ def render(source: str) -> str:
         r"\grnti{28.23.37, 16.31.21}",
         r"\asjc{1702, 1706}",
         r"\oecd{1.2}",
-        r"\title{" + escape_tex(title) + "}",
+        r"\title{" + escape_tex(title).replace(" на ", " на~") + "}",
         r"\misisauthor{" + escape_tex(author).replace(" ", "~") + "}{" + escape_tex(affiliation) + "}{Москва, Россия}{" + escape_tex(email) + "}",
         r"\abstract{" + inline(abstract) + "}",
         r"\keywords{" + inline(keywords.replace(";", ",")) + "}",
